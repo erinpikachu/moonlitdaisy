@@ -1,0 +1,117 @@
+a {
+	color: $color__link;
+
+	&:visited {
+		color: $color__link-visited;
+	}
+
+	&:hover,
+	&:focus,
+	&:active {
+		color: $color__link-hover;
+	}
+
+	&:focus {
+		outline: thin dotted;
+	}
+
+	&:hover,
+	&:active {
+		outline: 0;
+	}
+}
+
+/* =========================================================
+   Moonlit Daisy – Gutenberg Button (NO HTML edits)
+   ========================================================= */
+
+.wp-block-button .wp-block-button__link {
+  /* Brand tokens */
+  --midnight-plum: #1B1623;
+  --charcoal-violet: #2A2336;
+  --moon-silver: #E6E3EC;
+  --utility-gold: #F5C77A;
+  --mushroom-cream: #CABDAF;
+  --dusty-lavender: #9A8CFF;
+
+  --lines: 0.0009px;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 24px;
+
+  border-radius: 3px !important;
+  border: 0;
+  background: #e0b182;
+  background: radial-gradient(circle, rgba(222, 164, 129, 1) 0%, rgb(222, 161, 124) 29%, rgba(212, 153, 114, 1) 54%, rgba(212, 153, 114, 1) 100%);
+  color: #471d1e;
+
+  font-weight: 500;
+  font-size: 18px;
+  text-decoration: none;
+
+  overflow: hidden;
+  z-index: 0;
+
+  transition: all 120ms ease;
+}
+
+/* =========================================================
+   Background layer (gradient + mask)
+   ========================================================= */
+
+.wp-block-button .wp-block-button__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  /* Surface gradient */
+  background: radial-gradient(circle,
+    var(--mushroom-cream),
+    var(--utility-gold)
+  );
+  transition: all 120ms ease;
+
+  /* Masked noise */
+  mask: repeating-radial-gradient(
+    circle at center,
+    #000 0 var(--lines),
+    transparent var(--lines) calc(var(--lines) * 5)
+  );
+}
+
+.wp-block-button .wp-block-button__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(circle, #a1825c 0%, #9e7f59 29%, #a17f56 54%, #8a6f4d 100%);
+  transition: all .45s cubic-bezier(.25, 1, .33, 1) !important;
+  opacity: 0;
+}
+
+/* =========================================================
+   Interaction states
+   ========================================================= */
+
+.wp-block-button .wp-block-button__link:hover {
+  color: #2A2336;
+}
+
+.wp-block-button .wp-block-button__link:hover::after {
+  opacity: 0.4;
+}
+
+.wp-block-button .wp-block-button__link:active {
+  transform: translateY(1px);
+}
+
+.wp-block-button .wp-block-button__link:focus-visible {
+  outline: 2px solid var(--dusty-lavender);
+  outline-offset: 6px;
+}

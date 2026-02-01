@@ -1,0 +1,245 @@
+body {
+	background: $color__background-body; // Fallback for when there is no custom background color defined.
+  font-size: 18px;
+  @media screen and (min-width: 1024px) {
+    font-size: 20px;
+  }
+  main {
+    backdrop-filter: blur(0.65px);
+    -webkit-backdrop-filter: blur(0.65px);
+  }
+}
+.entry-content {
+  &.wrapper {
+    max-width: 1440px;
+    margin: 70px auto 0;
+    padding: 0 16px;
+    @media screen and (min-width: 791px) {
+      padding: 0 24px;
+    }
+    @media screen and (min-width: 1024px) {
+      padding: 0 32px;
+    }
+  }
+  > .wp-block-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    @media screen and (min-width: 791px) {
+      padding: 50px 0;
+    }
+    @media screen and (min-width: 1024px) {
+      padding: 96px 0;
+    }
+    @media screen and (min-width: 1440px) {
+      padding: 120px 0;
+    }
+  }
+}
+
+:root {
+  --scroll-twinkle: 0; /* 0 at top, ~1 at bottom (set by JS) */
+  /* assets */
+  --bg: url("/wp-content/uploads/2026/01/bg-img-1-scaled.jpg");
+  --sparkles: url("/wp-content/uploads/2026/01/sparkles.png");
+  --stars: url("/wp-content/uploads/2026/01/stars.png");
+
+  /* tile sizing */
+  --tile-stars: 420px;
+  --tile-sparkles: 280px;
+
+  /* twinkle feel */
+  --twinkle-bright: 1.65;
+  --twinkle-dim: 0.75;
+}
+
+#twinkle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+
+  transform: translateZ(0);
+}
+
+/* tiled overlays */
+.bg::before,
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  mix-blend-mode: screen;
+  /*image-rendering: pixelated;*/
+  background-repeat: repeat;
+
+  will-change: opacity, filter;
+}
+
+/* stars tile – very subtle */
+.bg::before {
+  background-image: var(--stars);
+  background-size: var(--tile-stars) var(--tile-stars);
+  opacity: 0.35;
+
+  animation:
+    tileTwinkle 14s infinite steps(2, end),
+    tileDrift 120s linear infinite;
+  filter: brightness(calc(1 + (var(--scroll-twinkle) * 0.12)));
+}
+
+/* sparkles tile – even subtler */
+.bg::after {
+  background-image: var(--sparkles);
+  background-size: var(--tile-sparkles) var(--tile-sparkles);
+  opacity: 0.25;
+
+  animation:
+    tileTwinkle 22s infinite steps(2, end),
+    tileDrift 180s linear infinite reverse;
+  filter: brightness(calc(1 + (var(--scroll-twinkle) * 0.18)));
+}
+
+/* sprite layer */
+.sprite-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* individual sprite */
+.twinkle-sprite {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+
+  width: var(--size);
+  height: var(--size);
+
+  background-image: var(--img);
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  /*image-rendering: pixelated;*/
+  mix-blend-mode: screen;
+
+  animation: spriteTwinkle var(--duration) infinite;
+  animation-delay: var(--delay);
+
+  transform: translate(-50%, -50%);
+  will-change: opacity, filter, transform;
+  /* tiny global lift as you scroll */
+  opacity: var(--base-opacity);
+  filter: brightness(calc(var(--twinkle-dim) + (var(--scroll-twinkle) * 0.18)));
+}
+
+/* twinkle = mostly off, brief bright moment */
+@keyframes spriteTwinkle {
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  35% {
+    opacity: 0.08;
+    filter: brightness(1.05);
+  }
+
+  55% {
+    opacity: calc(0.25 + (var(--scroll-twinkle) * 0.15));
+    filter: brightness(calc(1.15 + (var(--scroll-twinkle) * 0.2)));
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+
+  70% {
+    opacity: calc(0.18 + (var(--scroll-twinkle) * 0.1));
+    filter: brightness(calc(1.05 + (var(--scroll-twinkle) * 0.1)));
+    transform: translate(-50%, -50%) scale(1.01);
+  }
+
+  100% {
+    opacity: 0;
+    filter: brightness(1);
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+
+
+@keyframes tileTwinkle {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes tileDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 800px 400px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg::before,
+  .bg::after,
+  .twinkle-sprite {
+    animation: none !important;
+  }
+}
+body {
+  .is-layout-flex:not(.wp-block-buttons) {
+    display: flex;
+    gap: 24px 40px;
+    @media screen and (min-width: 791px) {
+      gap: 24px 50px;
+    }
+    @media screen and (min-width: 1024px) {
+      gap: 24px 64px;
+    }
+    @media screen and (min-width: 1440px) {
+      gap: 24px 96px;
+    }
+  }
+  .is-layout-flex.wp-block-buttons {
+    display: flex;
+    gap: 24px;
+  }
+  .wp-block-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .site-footer {
+    border-top: 1px solid #6F687A;
+    padding: 1.5rem;
+    text-align: center;
+    .site-info {
+      color: rgba(245, 240, 255, 0.78);
+      font-size: 16px;
+    }
+    margin-top: 40px;
+    @media screen and (min-width: 791px) {
+      margin-top: 50px;
+    }
+    @media screen and (min-width: 1024px) {
+      margin-top: 96px;
+    }
+    @media screen and (min-width: 1440px) {
+      margin-top: 120px;
+    }
+  }
+}

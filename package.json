@@ -1,0 +1,37 @@
+{
+  "name": "moonlitdaisy",
+  "version": "1.0.0",
+  "description": "A WordPress starter theme based on _s (Underscores). For the website erinfoster.dev",
+  "author": "Erin Foster",
+  "keywords": [
+    "WordPress",
+    "Theme"
+  ],
+  "devDependencies": {
+    "@wordpress/scripts": "^31.2.0",
+    "dir-archiver": "^1.1.1",
+    "rtlcss": "^3.5.0",
+    "sass": "^1.97.1"
+  },
+  "rtlcssConfig": {
+    "options": {
+      "autoRename": false,
+      "autoRenameStrict": false,
+      "blacklist": {},
+      "clean": true,
+      "greedy": false,
+      "processUrls": false,
+      "stringMap": []
+    },
+    "plugins": [],
+    "map": false
+  },
+  "scripts": {
+    "watch": "sass sass/:./ --source-map --style=expanded --watch",
+    "compile:css": "sass sass/:./ --no-source-map --style=compressed && stylelint '*.css' --fix || true && stylelint '*.css' --fix",
+    "compile:rtl": "rtlcss style.css style-rtl.css",
+    "lint:scss": "wp-scripts lint-style 'sass/**/*.scss'",
+    "lint:js": "wp-scripts lint-js 'js/*.js'",
+    "bundle": "dir-archiver --src . --dest ../_s.zip --exclude .DS_Store .stylelintrc.json .eslintrc .git .gitattributes .github .gitignore README.md composer.json composer.lock node_modules vendor package-lock.json package.json .travis.yml phpcs.xml.dist sass style.css.map yarn.lock"
+  }
+}
